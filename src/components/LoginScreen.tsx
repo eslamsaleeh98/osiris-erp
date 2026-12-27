@@ -10,24 +10,12 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useErp } from '../context/ErpContext';
-import { ROLE_LABELS } from '../i18n/translations';
 import { COLORS } from '../theme/colors';
-import { UserRole } from '../types/erp';
-
-const ROLES: UserRole[] = [
-  'Management',
-  'Operations',
-  'CustomerService',
-  'Freight',
-  'HR',
-  'Finance',
-  'ClientPortal',
-];
 
 export function LoginScreen() {
   const { width } = useWindowDimensions();
   const isWide = width >= 900;
-  const { language, toggleLanguage, role, setRole, login } = useErp();
+  const { language, toggleLanguage, login } = useErp();
   const isRtl = language === 'ar';
 
   const [email, setEmail] = useState('ceo@osirislogistics.com');
@@ -131,26 +119,6 @@ export function LoginScreen() {
               color={COLORS.textMuted}
             />
           </TouchableOpacity>
-        </View>
-
-        <Text style={[styles.fieldLabel, isRtl && styles.textRight]}>
-          {isRtl ? 'الدخول السريع بصلاحية:' : 'Quick Role Access:'}
-        </Text>
-        <View style={[styles.rolesWrap, isRtl && styles.rowReverse]}>
-          {ROLES.map((r) => {
-            const active = r === role;
-            return (
-              <TouchableOpacity
-                key={r}
-                style={[styles.roleChip, active && styles.roleChipActive]}
-                onPress={() => setRole(r)}
-              >
-                <Text style={[styles.roleChipText, active && styles.roleChipTextActive]}>
-                  {ROLE_LABELS[r][language]}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
         </View>
 
         <TouchableOpacity style={styles.submitBtn} onPress={() => login(email)} activeOpacity={0.85}>

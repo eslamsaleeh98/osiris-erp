@@ -171,7 +171,10 @@ export function ErpProvider({ children }: { children: React.ReactNode }) {
     setAuditLogs((prev) => [entry, ...prev]);
   };
 
-  const login = () => setIsAuthenticated(true);
+  const login = () => {
+    setRole('Management');
+    setIsAuthenticated(true);
+  };
   const logout = () => setIsAuthenticated(false);
 
   const toggleLanguage = () => setLanguage((prev) => (prev === 'ar' ? 'en' : 'ar'));
