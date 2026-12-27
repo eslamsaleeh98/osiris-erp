@@ -1,25 +1,25 @@
 export const COLORS = {
-  // Brand & Accents (matching reference SaaS design)
-  darkBg: '#231F1B',
-  darkSurface: '#2E2924',
-  darkBorder: '#3A342E',
-  darkTextMuted: '#A8A29E',
-  navy: '#1E1B18',
-  navyLight: '#2E2924',
+  // OSIRIS Brand Palette (Deep Navy + Vibrant Orange on Crisp Slate Canvas)
+  darkBg: '#0B1F44',
+  darkSurface: '#132B57',
+  darkBorder: '#1E3A6E',
+  darkTextMuted: '#94A3B8',
+  navy: '#0B1F44',
+  navyLight: '#163264',
   orange: '#F37021',
   orangeLight: '#FFF3E8',
   orangeBorder: '#FCD9BD',
 
   // Light Surfaces
-  bg: '#FAF8F5',
+  bg: '#F7F9FC',
   card: '#FFFFFF',
-  border: '#EAE5DD',
-  borderStrong: '#D6CFC4',
+  border: '#E2E8F0',
+  borderStrong: '#CBD5E1',
 
   // Typography
-  text: '#1E1B18',
-  textSecondary: '#78716C',
-  textMuted: '#A8A29E',
+  text: '#0F172A',
+  textSecondary: '#475569',
+  textMuted: '#94A3B8',
 
   // Semantic
   success: '#16A34A',

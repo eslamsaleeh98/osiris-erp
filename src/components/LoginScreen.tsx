@@ -418,7 +418,7 @@ const styles = StyleSheet.create({
   },
   featureTitle: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
   featureSub: { color: COLORS.darkTextMuted, fontSize: 12, marginTop: 2 },
-  darkFooter: { color: '#78716C', fontSize: 11 },
+  darkFooter: { color: '#64748B', fontSize: 11 },
   rowReverse: { flexDirection: 'row-reverse' },
   textRight: { textAlign: 'right' },
 });

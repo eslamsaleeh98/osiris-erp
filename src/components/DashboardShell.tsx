@@ -360,7 +360,7 @@ const styles = StyleSheet.create({
   sidebarDivider: { height: 1, backgroundColor: COLORS.darkBorder, marginVertical: 10 },
   navGroup: { marginBottom: 14 },
   groupTitle: {
-    color: '#78716C',
+    color: '#64748B',
     fontSize: 10,
     fontWeight: '700',
     paddingHorizontal: 10,
