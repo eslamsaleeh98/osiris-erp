@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { AppHeader } from '../../components/AppHeader';
+import { DashboardShell } from '../../components/DashboardShell';
 import {
   ActionButton,
   Badge,
@@ -69,8 +69,7 @@ export default function ShipmentsScreen() {
   const [docTitle, setDocTitle] = useState('');
 
   return (
-    <View style={styles.screen}>
-      <AppHeader title={strings.shipments} />
+    <DashboardShell pageTitle={strings.shipments}>
       <SegmentedTabs
         active={tab}
         onChange={setTab}
@@ -285,7 +284,7 @@ export default function ShipmentsScreen() {
           </View>
         </View>
       </Modal>
-    </View>
+    </DashboardShell>
   );
 }
 

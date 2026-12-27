@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { AppHeader } from '../../components/AppHeader';
+import { DashboardShell } from '../../components/DashboardShell';
 import {
   ActionButton,
   Badge,
@@ -52,8 +52,7 @@ export default function FinanceScreen() {
   const [violText, setViolText] = useState('');
 
   return (
-    <View style={styles.screen}>
-      <AppHeader title={strings.finance} />
+    <DashboardShell pageTitle={strings.finance}>
       <SegmentedTabs
         active={tab}
         onChange={setTab}
@@ -265,7 +264,7 @@ export default function FinanceScreen() {
           </View>
         </View>
       </Modal>
-    </View>
+    </DashboardShell>
   );
 }
 

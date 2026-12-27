@@ -1,14 +1,27 @@
 export const COLORS = {
-  navy: '#0B1F44',
-  navyLight: '#163264',
+  // Brand & Accents (matching reference SaaS design)
+  darkBg: '#231F1B',
+  darkSurface: '#2E2924',
+  darkBorder: '#3A342E',
+  darkTextMuted: '#A8A29E',
+  navy: '#1E1B18',
+  navyLight: '#2E2924',
   orange: '#F37021',
-  orangeLight: '#FFF0E6',
-  bg: '#F4F6FA',
+  orangeLight: '#FFF3E8',
+  orangeBorder: '#FCD9BD',
+
+  // Light Surfaces
+  bg: '#FAF8F5',
   card: '#FFFFFF',
-  border: '#E2E8F0',
-  text: '#0F172A',
-  textSecondary: '#475569',
-  textMuted: '#94A3B8',
+  border: '#EAE5DD',
+  borderStrong: '#D6CFC4',
+
+  // Typography
+  text: '#1E1B18',
+  textSecondary: '#78716C',
+  textMuted: '#A8A29E',
+
+  // Semantic
   success: '#16A34A',
   successBg: '#DCFCE7',
   warning: '#D97706',

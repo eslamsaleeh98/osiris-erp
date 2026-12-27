@@ -24,14 +24,15 @@ export function Badge({
   tone = 'info',
 }: {
   label: string;
-  tone?: 'info' | 'success' | 'warning' | 'danger' | 'neutral';
+  tone?: 'info' | 'success' | 'warning' | 'danger' | 'neutral' | 'orange';
 }) {
   const palette = {
     info: { bg: COLORS.infoBg, text: COLORS.info },
     success: { bg: COLORS.successBg, text: COLORS.success },
     warning: { bg: COLORS.warningBg, text: COLORS.warning },
     danger: { bg: COLORS.dangerBg, text: COLORS.danger },
-    neutral: { bg: '#E2E8F0', text: COLORS.textSecondary },
+    neutral: { bg: '#F1EFEA', text: COLORS.textSecondary },
+    orange: { bg: COLORS.orangeLight, text: COLORS.orange },
   }[tone];
 
   return (
@@ -58,11 +59,11 @@ export function ActionButton({
     variant === 'primary'
       ? COLORS.orange
       : variant === 'secondary'
-      ? COLORS.navy
+      ? COLORS.darkBg
       : variant === 'danger'
       ? COLORS.danger
-      : 'transparent';
-  const textColor = variant === 'outline' ? COLORS.navy : '#FFFFFF';
+      : '#FFFFFF';
+  const textColor = variant === 'outline' ? COLORS.text : '#FFFFFF';
 
   return (
     <TouchableOpacity
@@ -130,24 +131,56 @@ export function SectionTitle({
   );
 }
 
+export function BarChartCard({
+  title,
+  bars,
+  isRtl = false,
+}: {
+  title: string;
+  bars: { label: string; value: number; displayValue: string }[];
+  isRtl?: boolean;
+}) {
+  const maxVal = Math.max(...bars.map((b) => b.value), 1);
+
+  return (
+    <Card style={{ paddingVertical: 18, paddingHorizontal: 18 }}>
+      <Text style={[styles.chartTitle, isRtl && { textAlign: 'right' }]}>{title}</Text>
+      <View style={[styles.chartArea, isRtl && { flexDirection: 'row-reverse' }]}>
+        {bars.map((b, idx) => {
+          const heightPct = Math.max(8, Math.round((b.value / maxVal) * 120));
+          return (
+            <View key={idx} style={styles.barCol}>
+              <Text style={styles.barVal}>{b.displayValue}</Text>
+              <View style={styles.barTrack}>
+                <View style={[styles.barFill, { height: heightPct }]} />
+              </View>
+              <Text style={styles.barLabel}>{b.label}</Text>
+            </View>
+          );
+        })}
+      </View>
+    </Card>
+  );
+}
+
 const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.card,
-    borderRadius: 12,
-    padding: 14,
+    borderRadius: 14,
+    padding: 16,
     borderWidth: 1,
     borderColor: COLORS.border,
-    marginBottom: 10,
-    shadowColor: '#0F172A',
-    shadowOpacity: 0.04,
-    shadowRadius: 6,
+    marginBottom: 12,
+    shadowColor: '#1E1B18',
+    shadowOpacity: 0.03,
+    shadowRadius: 8,
     shadowOffset: { width: 0, height: 2 },
     elevation: 1,
   },
   badge: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 6,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: 8,
     alignSelf: 'flex-start',
   },
   badgeText: {
@@ -155,15 +188,15 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   btn: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
   },
   btnOutline: {
     borderWidth: 1,
-    borderColor: COLORS.navy,
+    borderColor: COLORS.borderStrong,
   },
   btnText: {
     fontSize: 12,
@@ -176,18 +209,21 @@ const styles = StyleSheet.create({
     borderBottomColor: COLORS.border,
   },
   tabsRow: {
-    paddingHorizontal: 12,
+    paddingHorizontal: 16,
     paddingVertical: 10,
     gap: 8,
   },
   tabPill: {
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 20,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 10,
     backgroundColor: COLORS.bg,
+    borderWidth: 1,
+    borderColor: COLORS.border,
   },
   tabPillActive: {
-    backgroundColor: COLORS.navy,
+    backgroundColor: COLORS.orangeLight,
+    borderColor: COLORS.orange,
   },
   tabText: {
     fontSize: 12,
@@ -195,14 +231,55 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
   tabTextActive: {
-    color: '#FFFFFF',
+    color: COLORS.orange,
     fontWeight: '700',
   },
   sectionTitle: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: COLORS.text,
+    marginBottom: 10,
+    marginTop: 6,
+  },
+  chartTitle: {
     fontSize: 15,
+    fontWeight: '800',
+    color: COLORS.text,
+    marginBottom: 18,
+  },
+  chartArea: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-around',
+    height: 165,
+    paddingTop: 12,
+  },
+  barCol: {
+    alignItems: 'center',
+    flex: 1,
+  },
+  barVal: {
+    fontSize: 10,
     fontWeight: '700',
-    color: COLORS.navy,
-    marginBottom: 8,
-    marginTop: 4,
+    color: COLORS.textSecondary,
+    marginBottom: 6,
+  },
+  barTrack: {
+    height: 120,
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+    width: '100%',
+  },
+  barFill: {
+    width: 28,
+    backgroundColor: COLORS.orange,
+    borderTopLeftRadius: 6,
+    borderTopRightRadius: 6,
+  },
+  barLabel: {
+    fontSize: 11,
+    color: COLORS.textSecondary,
+    marginTop: 8,
+    fontWeight: '600',
   },
 });

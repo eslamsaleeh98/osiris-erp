@@ -1,10 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
+import { useWindowDimensions } from 'react-native';
 import { useErp } from '../../context/ErpContext';
 import { t } from '../../i18n/translations';
 import { COLORS } from '../../theme/colors';
 
 export default function TabLayout() {
+  const { width } = useWindowDimensions();
+  const isWide = width >= 900;
   const { language, role } = useErp();
   const strings = t(language);
   const isClient = role === 'ClientPortal';
@@ -14,14 +17,16 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: COLORS.orange,
-        tabBarInactiveTintColor: '#64748B',
-        tabBarStyle: {
-          backgroundColor: '#FFFFFF',
-          borderTopColor: COLORS.border,
-          height: 60,
-          paddingBottom: 6,
-          paddingTop: 4,
-        },
+        tabBarInactiveTintColor: COLORS.textSecondary,
+        tabBarStyle: isWide
+          ? { display: 'none' }
+          : {
+              backgroundColor: '#FFFFFF',
+              borderTopColor: COLORS.border,
+              height: 60,
+              paddingBottom: 6,
+              paddingTop: 4,
+            },
         tabBarLabelStyle: {
           fontSize: 10,
           fontWeight: '700',

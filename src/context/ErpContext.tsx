@@ -47,6 +47,9 @@ interface ActionResult {
 }
 
 interface ErpContextValue {
+  isAuthenticated: boolean;
+  login: (email?: string) => void;
+  logout: () => void;
   language: Language;
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
@@ -126,6 +129,7 @@ function nowLabel(): string {
 }
 
 export function ErpProvider({ children }: { children: React.ReactNode }) {
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [language, setLanguage] = useState<Language>('ar');
   const [role, setRole] = useState<UserRole>('Management');
 
@@ -166,6 +170,9 @@ export function ErpProvider({ children }: { children: React.ReactNode }) {
     };
     setAuditLogs((prev) => [entry, ...prev]);
   };
+
+  const login = () => setIsAuthenticated(true);
+  const logout = () => setIsAuthenticated(false);
 
   const toggleLanguage = () => setLanguage((prev) => (prev === 'ar' ? 'en' : 'ar'));
 
@@ -716,6 +723,9 @@ export function ErpProvider({ children }: { children: React.ReactNode }) {
   return (
     <ErpContext.Provider
       value={{
+        isAuthenticated,
+        login,
+        logout,
         language,
         setLanguage,
         toggleLanguage,

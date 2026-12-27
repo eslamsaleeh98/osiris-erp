@@ -7,7 +7,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { AppHeader } from '../../components/AppHeader';
+import { DashboardShell } from '../../components/DashboardShell';
 import {
   ActionButton,
   Badge,
@@ -41,8 +41,7 @@ export default function AdminScreen() {
   const [replyText, setReplyText] = useState('');
 
   return (
-    <View style={styles.screen}>
-      <AppHeader title={strings.more} />
+    <DashboardShell pageTitle={strings.more}>
       <SegmentedTabs
         active={tab}
         onChange={setTab}
@@ -245,7 +244,7 @@ export default function AdminScreen() {
           </>
         )}
       </ScrollView>
-    </View>
+    </DashboardShell>
   );
 }
 

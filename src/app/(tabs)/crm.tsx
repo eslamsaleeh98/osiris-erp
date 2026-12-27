@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { AppHeader } from '../../components/AppHeader';
+import { DashboardShell } from '../../components/DashboardShell';
 import {
   ActionButton,
   Badge,
@@ -65,8 +65,7 @@ export default function CrmScreen() {
   const canSeeMargin = role === 'Management' || role === 'Finance';
 
   return (
-    <View style={styles.screen}>
-      <AppHeader title={strings.crm} />
+    <DashboardShell pageTitle={strings.crm}>
       <SegmentedTabs
         active={tab}
         onChange={setTab}
@@ -387,7 +386,7 @@ export default function CrmScreen() {
           </View>
         </View>
       </Modal>
-    </View>
+    </DashboardShell>
   );
 }
 
